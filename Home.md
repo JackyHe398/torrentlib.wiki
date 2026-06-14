@@ -16,7 +16,7 @@ Python helpers for BitTorrent tracker queries, peer communication, and metadata 
 It does not manage piece downloads/uploads for complete content transfer.
 
 ## Library overview
-<img width="2142" height="750" src="https://github.com/user-attachments/assets/6b8ef0e1-6c1b-4fe0-b7b8-4e80b4f9d5eb" />
+<img src="https://github.com/user-attachments/assets/6b8ef0e1-6c1b-4fe0-b7b8-4e80b4f9d5eb" />
 
 To begin using the library, start by [creating a `Torrent` object](https://github.com/JackyHe398/torrentlib/wiki/Working-With-%60Torrent%60-Object) and then [querying trackers for living peers](https://github.com/JackyHe398/torrentlib/wiki/Tracker-Queries). If you instantiate the `Torrent` object using an info hash or a magnet link, you will also need to [contact a peer](https://github.com/JackyHe398/torrentlib/wiki/Peer-Communication) to [download the metadata](https://github.com/JackyHe398/torrentlib/wiki/Metadata-Download). 
 
