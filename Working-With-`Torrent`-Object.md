@@ -50,8 +50,12 @@ print(torrent.total_size)
 print(torrent.piece_length)
 print(torrent.num_pieces)
 
-files = torrent.get_files_info()
+files = torrent.get_files_info() # returns `None` until metadata is available.
 if files:
     for file_hash, file_info in files.items():
         print(file_hash, file_info["name"], file_info["length"])
 ```
+
+## Note
+- `Torrent` owns runtime swarm state such as `downloaded`, `uploaded`, `left`, `event`, and peer caches.
+- `Torrent.update_from_metadata()` verifies that received metadata matches the original info hash.
