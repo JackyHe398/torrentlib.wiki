@@ -22,3 +22,5 @@ To begin using the library, start by [creating a `Torrent` object](https://githu
 
 Beyond the core torrent lifecycle, the library provides built-in interfaces to [check tracker health](https://github.com/JackyHe398/torrentlib/wiki/Tracker-Health-Checks) and to [modify, retrieve information from, or rebuild `.torrent` files](https://github.com/JackyHe398/torrentlib/wiki/Retrieve-information-from-%60.torrent%60-file). For implementation details and troubleshooting, you can explore the [error handling](https://github.com/JackyHe398/torrentlib/wiki/Error-Handling) guide and comprehensive [usage examples](https://github.com/JackyHe398/torrentlib/wiki/Usage-Examples).
 
+## License
+The project is distributed using MIT. See [LICENSE](https://github.com/JackyHe398/torrentlib/blob/main/LICENSE).
