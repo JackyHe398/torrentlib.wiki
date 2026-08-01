@@ -1,4 +1,4 @@
-After [connecting to a peer](https://github.com/JackyHe398/torrentlib/wiki/Peer-Communication) and if you start with only an info hash, you can fetch metadata from a peer that supports `ut_metadata`. Once the full metadata is assembled and verified, the library updates the existing `Torrent` object in place.
+When starting with only an info hash, you can [connect to a peer](https://github.com/JackyHe398/torrentlib/wiki/Peer-Communication) that supports `ut_metadata` and request the torrent metainfo. After assembling the pieces and verifying the info hash, the library updates the existing `Torrent` object in place.
 
 ```python
 from torrentlib import Peer, Torrent
@@ -8,12 +8,12 @@ peer_id = "-robots-testing12345"
 peer_addr = ("127.0.0.1", 6881)
 
 with Peer(peer_addr, torrent, peer_id) as peer:
-    # retrieve metadata from peer
+    # Request every metadata piece advertised by the peer.
     if peer.metadata_size is not None:
         peer.request_all_metadata()
         peer.read_all()
     
-    # print out the metadata downloaded
+    # Inspect the downloaded metadata.
     if torrent.has_metainfo:
         print("Metadata downloaded")
         print(torrent.name)

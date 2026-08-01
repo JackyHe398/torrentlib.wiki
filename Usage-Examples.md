@@ -1,4 +1,6 @@
-## Infohash To Metadata Example
+## Info Hash to Metadata
+
+Direct magnet-link parsing is currently in progress. If your source is a magnet link, extract its info hash before constructing the `Torrent` object in this example.
 
 ```python
 from torrentlib import Peer, Torrent, TorrentStatus

@@ -1,7 +1,8 @@
 ## Introduction
-In this page we are creating a `Peer` object to communicate or retrieve information(torrent file, torrent status, etc) from the peer. Theoretically we can download files from the peer but since the goal of this lib is not to implement a full client, we currently have no plan for supporting the downloading and uploading feature. 
 
-## Code Implementation
+The `Peer` class connects to a BitTorrent peer, performs the protocol handshake, and processes supported messages such as metadata and peer exchange. Although the protocol also supports transferring content pieces, `torrentlib` is not a full BitTorrent client and does not implement complete file downloads or uploads.
+
+## Connecting to a peer
 
 ```python
 from time import sleep

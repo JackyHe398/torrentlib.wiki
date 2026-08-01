@@ -1,10 +1,12 @@
 ## Introduction
-After [creating a `Torrent` object](https://github.com/JackyHe398/torrentlib/wiki/Working-With-%60Torrent%60-Object), the client need to find out which client has the pieces we are downloading. One of the methods is through querying trackers. Trackers is a server that contains the relationship between info hash and peers (ip and port). In this page, we are using the lib to query the tracker to retrieve the peers' [ip, port] pairs.
 
-## Code implementation
+After [creating a `Torrent` object](https://github.com/JackyHe398/torrentlib/wiki/Working-With-%60Torrent%60-Object), query a tracker to discover peers participating in the torrent swarm. Tracker responses identify peers using `(IP address, port)` pairs.
+
+## Querying trackers
+
 Tracker queries operate on a `Torrent` object, not a raw `info_hash`. The library reads `torrent.left`, `torrent.downloaded`, `torrent.uploaded`, and `torrent.event` from that object.
 
-### Querying one tracker only
+### Querying one tracker
 `Query.single()` chooses HTTP or UDP based on the tracker URL:
 ```python
 from torrentlib import Torrent, TorrentStatus
@@ -59,3 +61,5 @@ Successful tracker queries automatically merge returned peers into:
 
 - `torrent.peers` for IPv4 peers
 - `torrent.peers6` for IPv6 peers
+
+Both query methods accept optional `ip_addr`, `num_want`, `key`, `port`, and `timeout` arguments. HTTP queries also accept custom `headers`. `Query.multi()` additionally accepts `max_threads` to limit concurrent requests.

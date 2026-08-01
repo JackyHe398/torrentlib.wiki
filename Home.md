@@ -9,16 +9,24 @@ Python helpers for BitTorrent tracker queries, peer communication, and metadata 
 - load `.torrent` metadata
 - announce to HTTP and UDP trackers
 - collect IPv4 and IPv6 peer lists
-- connect to peers that support the extension protocol
-- download torrent metadata from peers via `ut_metadata`
+- connect to peers and download metadata
 - process peer exchange (`ut_pex`) messages
+- edit and rebuild `.torrent` files
 
 It does not manage piece downloads/uploads for complete content transfer.
 
 ## Library overview
 <img src="https://github.com/user-attachments/assets/6b8ef0e1-6c1b-4fe0-b7b8-4e80b4f9d5eb" />
 
-To begin using the library, start by [creating a `Torrent` object](https://github.com/JackyHe398/torrentlib/wiki/Working-With-%60Torrent%60-Object) and then [querying trackers for living peers](https://github.com/JackyHe398/torrentlib/wiki/Tracker-Queries). If you instantiate the `Torrent` object using an info hash or a magnet link, you will also need to [contact a peer](https://github.com/JackyHe398/torrentlib/wiki/Peer-Communication) to [download the metadata](https://github.com/JackyHe398/torrentlib/wiki/Metadata-Download). 
+## Installation
+
+```bash
+pip install torrentlib
+```
+
+Python 3.10 through 3.14 are supported.
+
+To begin using the library, start by [creating a `Torrent` object](https://github.com/JackyHe398/torrentlib/wiki/Working-With-%60Torrent%60-Object) and then [querying trackers for peers](https://github.com/JackyHe398/torrentlib/wiki/Tracker-Queries). If you start with only an info hash, you will also need to [contact a peer](https://github.com/JackyHe398/torrentlib/wiki/Peer-Communication) to [download the metadata](https://github.com/JackyHe398/torrentlib/wiki/Metadata-Download). Direct magnet-link parsing is currently in progress; for now, extract the info hash from the magnet link and pass it to `Torrent`.
 
 Beyond the core torrent lifecycle, the library provides built-in interfaces to [check tracker health](https://github.com/JackyHe398/torrentlib/wiki/Tracker-Health-Checks) and to [modify, retrieve information from, or rebuild `.torrent` files](https://github.com/JackyHe398/torrentlib/wiki/Retrieve-information-from-%60.torrent%60-file). For implementation details and troubleshooting, you can explore the [error handling](https://github.com/JackyHe398/torrentlib/wiki/Error-Handling) guide and comprehensive [usage examples](https://github.com/JackyHe398/torrentlib/wiki/Usage-Examples).
 

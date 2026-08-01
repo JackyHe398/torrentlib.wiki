@@ -20,3 +20,5 @@ for url, is_online in results.items():
     print(url, is_online)
 ```
 
+`Check.multiple()` also accepts `max_threads` to limit the number of concurrent checks.
+

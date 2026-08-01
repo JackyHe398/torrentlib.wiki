@@ -13,6 +13,8 @@ print(metainfo.info_hash)
 print(metainfo.name)
 print(metainfo.total_size)
 print(metainfo.piece_length)
+print(metainfo.has_info)
+print(metainfo.info_bytes)
 ```
 
 Create a `Torrent` from that metainfo when you want tracker or peer operations:
@@ -47,7 +49,8 @@ if metainfo.info is not None:
 # Recompute derived state such as info_hash when info changed.
 metainfo.refresh()
 
-# Export the updated .torrent file.
+# Export the updated metainfo as bytes or as a .torrent file.
+encoded = metainfo.to_bytes()
 metainfo.to_file("example-private.torrent")
 ```
 
