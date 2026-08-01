@@ -1,6 +1,9 @@
 ## Info Hash to Metadata
 
-Direct magnet-link parsing is currently in progress. If your source is a magnet link, extract its info hash before constructing the `Torrent` object in this example.
+When your source is a magnet link, create the torrent with
+`Torrent.from_magnet(magnet_uri)` instead. See the
+[magnet-link guide](https://github.com/JackyHe398/torrentlib/wiki/Working-With-%60Torrent%60-Object#from-a-magnet-link)
+for supported parameters.
 
 ```python
 from torrentlib import Peer, Torrent, TorrentStatus

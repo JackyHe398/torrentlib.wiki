@@ -4,7 +4,90 @@ A torrent can be identified using a `.torrent` file, a magnet link, or an info h
 
 ## Creating a `Torrent` object
 
-The library currently creates torrents from a `.torrent` file, a `TorrentMetaInfo` object, or an info hash. Direct magnet-link parsing is in progress. Until it is available, extract the info hash from the magnet link and use the info-hash form below.
+The library creates torrents from a `.torrent` file, a `TorrentMetaInfo` object,
+an info hash, or a magnet link.
+
+### From a magnet link
+
+```python
+from torrentlib import Torrent
+
+torrent = Torrent.from_magnet(
+    "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567"
+    "&dn=Example%20File"
+    "&xl=1234"
+    "&tr=udp%3A%2F%2Ftracker.example%3A6881%2Fannounce"
+    "&x.pe=192.0.2.1%3A6881"
+)
+```
+
+The method also accepts runtime state:
+
+```python
+from torrentlib import TorrentStatus
+
+torrent = Torrent.from_magnet(
+    magnet_uri,
+    downloaded=1024,
+    uploaded=256,
+    event=TorrentStatus.STARTED,
+)
+```
+
+#### Supported magnet parameters
+
+| Parameter | Meaning | Result |
+| --- | --- | --- |
+| `xt` | Exact topic | A `urn:btih` topic becomes `torrent.info_hash`. |
+| `dn` | Display name | Becomes the initial `torrent.name` hint. |
+| `xl` | Exact length in bytes | Becomes `torrent.total_size`. |
+| `tr` | Tracker URL | Repeated values populate `announce` and `announce-list`. |
+| `x.pe` | Peer endpoint | Repeated values populate `torrent.peers` or `torrent.peers6`. |
+
+The BTIH value in `xt` may use either a 40-character hexadecimal hash or a
+32-character Base32 hash. Both forms are normalized to lowercase hexadecimal.
+
+`x.pe` accepts IPv4 addresses and hostnames in `host:port` form. IPv6 addresses
+should use bracketed form, such as `[2001:db8::1]:6881`. Ports must be between 1
+and 65535. Invalid peer hints are ignored because they are optional discovery
+hints; their original values remain available in the parsed parameters.
+
+The created torrent contains only the hints supplied by the magnet URI. It does
+not contain full torrent metainfo until metadata is retrieved from a peer.
+
+#### Accessing the magnet parser directly
+
+Use `MagnetParser` to inspect a magnet URI without constructing a `Torrent`:
+
+```python
+from torrentlib.MagnetParser import MagnetParser
+
+magnet = MagnetParser.parse(magnet_uri)
+
+print(magnet.info_hash)
+print(magnet.display_name)
+print(magnet.exact_length)
+print(magnet.trackers)
+print(magnet.peer_endpoints)
+```
+
+`MagnetParser.parse()` returns an immutable `Magnet` value object. Parameters
+without specialized behavior, such as `ws`, `xs`, `as`, `kt`, and `so`, are
+preserved in `magnet.parameters`:
+
+```python
+web_seeds = magnet.parameters.get("ws", ())
+```
+
+#### Magnet validation
+
+The parser raises `ValueError` when:
+
+- the URI does not use the `magnet` scheme;
+- no valid `urn:btih` exact topic is present;
+- `xl` is not a non-negative integer.
+
+Passing a value other than a string raises `TypeError`.
 
 ### From a torrent file
 
@@ -25,7 +108,7 @@ torrent = Torrent.from_metainfo(metainfo)
 
 ### From an info hash
 
-Create a minimal `Torrent` when you only have an info hash. This is also the current route for magnet links after extracting their info hash:
+Create a minimal `Torrent` when you only have an info hash:
 
 ```python
 from torrentlib import Torrent
